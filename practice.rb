@@ -27,3 +27,37 @@ blockchain = [
 # Anthony's KelloggCoin balance is 2650
 
 # 👇👇👇 Your code HERE 👇👇👇
+
+#Inital starting point
+user_balance = [
+  { user: "anthony", amount: 0 },
+  { user: "ben", amount: 0 },
+  { user: "brian", amount: 0 },
+  { user: "evan", amount: 0 }
+]
+
+# Transaction Classifications - Outflows & Inflows
+for transaction in blockchain
+  transaction_amount = transaction["amount"]
+  user_inflow = transaction["to_user"]
+  user_outflow = transaction["from_user"]
+
+  #Making Changes to User Accounts
+  for user in user_balance
+    if user[:user] == user_inflow
+    user[:amount] += transaction_amount
+    end
+    if user[:user] == user_outflow
+    user[:amount] -= transaction_amount
+    end
+  end
+
+end
+
+#Sorting Accounts in Descending Order
+user_balance = user_balance.sort_by { |u| -u[:amount] }
+
+# Displaying Account Balances
+for i in user_balance
+  puts "#{i[:user].capitalize}'s KelloggCoin balance is #{i[:amount]}"
+end
